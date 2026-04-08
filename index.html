@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />  <!-- 避免中文亂碼 -->
+  <title>領取蝦皮優惠劵</title>
+
+  <!-- 載入外部 CSS 檔 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- 1. 最上方橘色標題欄。header:主要目的是告訴瀏覽器，這裡是頁首區塊(導覽列) -->
+  <header class="navbar">
+
+      <!-- logo-area：包住左邊 logo 方框和網站名稱 -->
+      <div class="logo-area">  
+      
+      <!-- logo-box：顯示 logo 的方框，設定裡面要顯示的字 -->
+      <div class="logo-box">S</div>
+
+      <h1>蝦皮購物</h1>  <!-- 頁面主標題 -->
+    </div>
+
+    <!-- search-area：包住搜尋框和搜尋按鈕 -->
+    <div class="search-area">
+
+      <!-- 文字輸入框 -->
+      <input type="text" id="searchInput" placeholder="在此活動頁內搜尋"/>
+      <!-- 搜尋按鈕。加入id 方便 JavaScript 幫它加上點擊功能 -->
+      <button id="searchBtn">🔍</button>
+
+    </div>
+  </header>
+
+  <!-- 2. 主要內容區 -->
+  <div class="main-container">
+
+    <!-- 左邊優惠券區(會放兩張優惠劵) -->
+    <div class="coupon-section">
+      <h1>登入領取優惠券！數量有限，把握機會</h1>
+
+      <!-- 第一張優惠券 -->
+      <div class="coupon-card">
+        
+        <!-- coupon-left：優惠券左邊色塊區 -->
+        <div class="coupon-left vip">
+          <h2>VIP</h2>
+          <p>蝦皮購物</p>  <!-- span：讓他可以待在同一行 -->
+        </div>
+        
+        <!-- coupon-middle：優惠券中間資訊區 -->
+        <div class="coupon-middle">
+          <h2>折 $1000 元</h2>
+          <p>低消 $0</p>
+        </div>
+
+        <!-- coupon-right：右邊按鈕區 -->
+        <div class="coupon-right">
+
+          <!-- 領取按鈕。data-coupon="VIP 折 1000 元" 是自訂資料，讓 JS 知道這顆按鈕對應哪張券。因為有兩個按鈕，所以用 id 的偵測方法比較不方便因為一個按鈕就要寫一行偵測 -->
+          <button class="claim-btn" data-coupon="VIP 折 1000 元">領取</button>
+        </div>
+      </div>
+
+      <!-- 第二張優惠券卡片 -->
+      <div class="coupon-card">
+        <!-- 第二張券的整張外框 -->
+
+        <!-- coupon-left free：優惠券左邊色塊區 -->
+        <div class="coupon-left free">
+          <h2>Free</h2>
+          <p>全站免運</p>
+        </div>
+
+        <!-- 中間資訊區 -->
+        <div class="coupon-middle">
+          <h2>全站免運</h2>
+          <p>低消 $0</p>
+        </div>
+
+        <!-- 右邊按鈕區 -->
+        <div class="coupon-right">
+
+          <!-- 第二張券的領取按鈕 -->
+          <button class="claim-btn" data-coupon="全站免運券">領取</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 右邊登入區 -->
+    <div class="login-section">
+
+      <!-- login-box：登入框本體 -->
+      <div class="login-box">
+
+        <!-- 登入框標題 -->
+        <h2>登入</h2>
+
+        <!-- input-group：每一個輸入欄位(共有三個)外層容器，方便 CSS 控制間距 -->
+        <!-- 帳號輸入框 -->
+        <div class="input-group">
+          <input type="text" id="account" placeholder="帳號" />
+        </div>
+
+        <!-- 密碼輸入框 -->
+        <div class="input-group">
+          <input type="password" id="password" placeholder="密碼" />
+        </div>
+
+        <!-- 手機輸入框 -->
+        <div class="input-group">
+          <input type="text" id="phone" placeholder="手機" />
+        </div>
+
+        <!-- 登入按鈕 -->
+        <button id="loginBtn" class="login-btn">登入</button>
+
+        <!-- 顯示登入結果訊息的地方。一開始是空的，之後 JS 可以把「登入成功」或「請輸入完整資料」顯示在這裡 -->
+         <!-- 這個因為寫在登入按鈕之後，所以這個文字到時候會在登入按鈕的下一行 -->
+        <p id="loginMessage" class="message"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 載入外部 JavaScript 檔 -->
+  <script src="script.js"></script>
+</body>
+</html>
